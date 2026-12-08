@@ -1,0 +1,283 @@
+aliases:
+  go: go@1
+  rust: rust@1
+
+apps:
+  node@24:
+    name: Node.js
+    version: 24.23.0
+    semantic_version: "24.23.0"
+    release_url: https://nodejs.org/en/download/archive/v24.23.0
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-x64.tar.gz
+        sha256: 87245483164e626bcc267117435d5642609c53df37a26cc51d9545cc9956b49a
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://nodejs.org/dist/v24.23.0/node-v24.23.0-linux-arm64.tar.gz
+        sha256: bf65da170e4379961830989f2ae8e56cc537797ff836568da955ea66a267a7fd
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://nodejs.org/dist/v24.23.0/node-v24.23.0-darwin-arm64.tar.gz
+        sha256: fceeebf57c1f4f18aa6aa92114e60e3a55fa8a31210fffac52a2886b24a957c6
+        strip_components: 1
+    install_path: apps/node/24.23.0
+    executables:
+      - bin/node
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/node]
+        - [bin/npm]
+        - [bin/npx]
+        - [lib/node_modules/corepack/dist/corepack.js, corepack]
+        - [lib/node_modules/npm/bin/npm-cli.js, npm-cli]
+        - [lib/node_modules/npm/bin/npx-cli.js, npx-cli]
+        - [lib/node_modules/corepack/dist/pnpm.js, pnpm]
+        - [lib/node_modules/corepack/dist/pnpx.js, pnpx]
+        - [lib/node_modules/corepack/dist/yarn.js, yarn]
+        - [lib/node_modules/corepack/dist/yarnpkg.js, yarnpkg]
+  jdk@25:
+    name: Eclipse Temurin JDK 25
+    version: 25.0.5.1+2
+    semantic_version: "25.0.5"
+    release_url: https://github.com/adoptium/temurin25-binaries/releases/tag/jdk-25.0.5.1%2B2
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_x64_linux_hotspot_25.0.5.1_2.tar.gz
+        sha256: 760f91b22c3efc9bd1b64ff950598231be82928cc807e30691a0e7a2995a62c0
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_linux_hotspot_25.0.5.1_2.tar.gz
+        sha256: c37879e0d08eeb1baa69fcbb7758cd455b7b1c0ceab1e2a136ccb1713c530984
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/adoptium/temurin25-binaries/releases/download/jdk-25.0.5.1%2B2/OpenJDK25U-jdk_aarch64_mac_hotspot_25.0.5.1_2.tar.gz
+        sha256: 248353ea41be39d5d2c1c67c7ce0ae4d1668966aacd0c5308464bc1be42f677b
+        strip_components: 1
+    install_path: apps/jdk/25.0.5.1+2
+    executables:
+      - bin/java
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/java]
+        - [bin/javac]
+        - [bin/javap]
+        - [bin/jar]
+        - [bin/jshell]
+    environment:
+      variables:
+        JAVA_HOME: .
+  maven@3:
+    name: Apache Maven
+    version: 3.9.16
+    release_url: https://maven.apache.org/download.cgi
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://downloads.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz
+        sha256: 80ffca22aed9e8b9713a232f3394fd81d7f20322df75efdb2b047dbd3e3a23bb
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://downloads.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz
+        sha256: 80ffca22aed9e8b9713a232f3394fd81d7f20322df75efdb2b047dbd3e3a23bb
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://downloads.apache.org/maven/maven-3/3.9.16/binaries/apache-maven-3.9.16-bin.tar.gz
+        sha256: 80ffca22aed9e8b9713a232f3394fd81d7f20322df75efdb2b047dbd3e3a23bb
+        strip_components: 1
+    install_path: apps/maven/3.9.16
+    executables:
+      - bin/mvn
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/mvn]
+    depends_on:
+      - name: jdk
+        version: "25.x"
+  python-standalone@3:
+    name: Python (Astral standalone)
+    version: 3.15.2
+    semantic_version: "3.15.2"
+    release_url: https://github.com/astral-sh/python-build-standalone/releases/tag/20261201
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-x86_64-unknown-linux-gnu-install_only.tar.gz
+        sha256: cf892429024476896c5493734be893cef607b0e71b76dde28a84dbad83b1d574
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-aarch64-unknown-linux-gnu-install_only.tar.gz
+        sha256: 3cc2cca54d2fb9caeae3f0730f5b555c4fe1a46cf4009c0f0583cfdae49abbaf
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/astral-sh/python-build-standalone/releases/download/20261201/cpython-3.15.2%2B20261201-aarch64-apple-darwin-install_only.tar.gz
+        sha256: f29fe3f13c4f939806e1c28bf3da86068b91c93f5dc9c27811cda8371d43f354
+        strip_components: 1
+    install_path: apps/python-standalone/3.15.2
+    executables:
+      - bin/python3.15
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/python3]
+        - [bin/python3.15]
+        - [bin/pip3]
+  sbt@2:
+    name: sbt
+    version: 2.0.12
+    semantic_version: "2.0.12"
+    release_url: https://github.com/sbt/sbt/releases/tag/v2.0.12
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://github.com/sbt/sbt/releases/download/v2.0.12/sbt-2.0.12.tgz
+        sha256: a797e1d940260c9d6e8a0a434ff8fc3247c1b711d2cf302bae62ae243293fe55
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/sbt/sbt/releases/download/v2.0.12/sbt-2.0.12.tgz
+        sha256: a797e1d940260c9d6e8a0a434ff8fc3247c1b711d2cf302bae62ae243293fe55
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/sbt/sbt/releases/download/v2.0.12/sbt-2.0.12.tgz
+        sha256: a797e1d940260c9d6e8a0a434ff8fc3247c1b711d2cf302bae62ae243293fe55
+        strip_components: 1
+    install_path: apps/sbt/2.0.12
+    executables:
+      - bin/sbt
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/sbt]
+    depends_on:
+      - name: jdk
+        version: ">=17"
+  go@1:
+    name: Go
+    version: 1.27.5
+    semantic_version: "1.27.5"
+    release_url: https://go.dev/doc/devel/release#go1.27.5
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://go.dev/dl/go1.27.5.linux-amd64.tar.gz
+        sha256: 174b28eaedab04ef98bf14ee72d24122d14f66fcde618c76028b61d9f88fff91
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://go.dev/dl/go1.27.5.linux-arm64.tar.gz
+        sha256: 6646f0fca41f88090aef3ebbfc2b93a80b33c329f16f8a140302809eea0ebbdb
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://go.dev/dl/go1.27.5.darwin-arm64.tar.gz
+        sha256: fc3e42ad253316ca380b8c79650e5949a2070035240bcba14020400eef19d2b0
+        strip_components: 1
+    install_path: apps/go/1.27.5
+    executables:
+      - bin/go
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/go]
+        - [bin/gofmt]
+  rust@1:
+    name: Rust
+    version: 1.100.1
+    semantic_version: "1.100.1"
+    release_url: https://blog.rust-lang.org/2026/11/27/Rust-1.100.1/
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-x86_64-unknown-linux-gnu.tar.gz
+        sha256: 0b9af2dbe8d25733adcaac2da452fbe3e43cf4300255102d20d4d1c2e386935d
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-unknown-linux-gnu.tar.gz
+        sha256: f86f656ac30e656a306e3af48b8333fe9e9616454301714358c05a91dfd2754e
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://static.rust-lang.org/dist/2026-11-27/rust-1.100.1-aarch64-apple-darwin.tar.gz
+        sha256: 260b1c6e421cfb932227fad97cf3a0556c8ab85517aa1ac574e7489487c238f9
+        strip_components: 1
+    install_path: apps/rust/1.100.1
+    executables:
+      - rustc/bin/rustc
+    install_mode:
+      symlink: true
+      binaries:
+        - [rustc/bin/rustc]
+        - [cargo/bin/cargo]
+  scala@3:
+    name: Scala
+    version: 3.9.0
+    semantic_version: "3.9.0"
+    release_url: https://github.com/scala/scala3/releases/tag/3.9.0
+    artifacts:
+      - os: linux
+        arch: amd64
+        format: tar.gz
+        url: https://github.com/scala/scala3/releases/download/3.9.0/scala3-3.9.0.tar.gz
+        sha256: 8ecddee33ecda620256e4b744b928d3ad6de64653bd41e4b6a308992b3b6bb31
+        strip_components: 1
+      - os: linux
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/scala/scala3/releases/download/3.9.0/scala3-3.9.0.tar.gz
+        sha256: 8ecddee33ecda620256e4b744b928d3ad6de64653bd41e4b6a308992b3b6bb31
+        strip_components: 1
+      - os: darwin
+        arch: arm64
+        format: tar.gz
+        url: https://github.com/scala/scala3/releases/download/3.9.0/scala3-3.9.0.tar.gz
+        sha256: 8ecddee33ecda620256e4b744b928d3ad6de64653bd41e4b6a308992b3b6bb31
+        strip_components: 1
+    install_path: apps/scala/3.9.0
+    executables:
+      - bin/scala
+    install_mode:
+      symlink: true
+      binaries:
+        - [bin/scala]
+        - [bin/scalac]
+        - [bin/scaladoc]
+    depends_on:
+      - name: jdk
+        version: ">=17"
